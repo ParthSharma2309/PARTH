@@ -1,0 +1,25 @@
+// NOTE: Firebase Storage rules below apply ONLY if client-side VITE Firebase Storage is used.
+// Server-side PDF uploads via POST /api/documents/upload go to private Supabase Storage
+// under users/{uid}/{docId}/{sanitizedName} using the Supabase Admin client (50 MB limit),
+// and are NOT governed by these Firebase Storage rules.
+// Keep these rules intact as defense-in-depth for the Firebase Storage bucket.
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default-deny everything
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Only the authenticated owner can read/write their PDF documents
+    // Strictly limited to max 25 MB and contentType application/pdf
+    match /users/{uid}/pdfs/{docId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null &&
+        request.auth.uid == uid &&
+        request.resource.size <= 25 * 1024 * 1024 &&
+        request.resource.contentType == 'application/pdf';
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
