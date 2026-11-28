@@ -1,0 +1,734 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Monaco, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-highlight: var(--highlight);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+}
+
+/* =========================================================================
+   LIVING RESEARCH DESK — DESIGN TOKENS (LIGHT THEME DEFAULT)
+   ========================================================================= */
+:root {
+  color-scheme: light dark;
+
+  /* Core Canvas & Surfaces */
+  --canvas: #F2EFE6;
+  --surface: #FFFDF7;
+  --surface-subtle: #E8E3D7;
+  --surface-hover: #E8E3D7;
+
+  /* Ink & Hierarchy */
+  --text: #171713;
+  --text-muted: #625E55;
+
+  /* Borders */
+  --border: #D0C9BB;
+  --border-strong: #918A7D;
+
+  /* Brand & Semantic Accents */
+  --accent: #E34A2B;
+  --accent-hover: #BD341B;
+  --accent-soft: #F5D9D1;
+  --accent-ink: #BD341B;
+  --on-accent: #FFFDF7;
+
+  --highlight: #F2EF71;
+
+  --success: #17694D;
+  --success-soft: #D9EBE3;
+  --warning: #8B5E13;
+  --warning-soft: #F5E8C9;
+  --danger: #A9342C;
+  --danger-soft: #F6DFDC;
+  --focus: #171713;
+
+  /* Fluid Typography Scale */
+  --text-xs: 0.75rem;
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-heading: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-display: clamp(3.4rem, 2rem + 5vw, 7rem);
+
+  /* Radii & Border Width */
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-dialog: 10px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* Shadows — ONLY elevated menus/dialogs and intentional editorial artifacts */
+  --shadow-menu: 0 4px 16px rgba(20, 20, 16, 0.10);
+  --shadow-dialog: 0 16px 48px rgba(20, 20, 16, 0.20);
+  --shadow-offset: 8px 8px 0 currentColor;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layout */
+  --nav-h: 56px;
+}
+
+/* =========================================================================
+   DARK THEME TOKENS
+   ========================================================================= */
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --canvas: #171713;
+  --surface: #211F1A;
+  --surface-subtle: #2C2923;
+  --surface-hover: #2C2923;
+
+  --text: #F2EFE6;
+  --text-muted: #AAA497;
+
+  --border: #403C34;
+  --border-strong: #6A6458;
+
+  --accent: #FF6A48;
+  --accent-hover: #FF8A6F;
+  --accent-soft: #4A2B23;
+  --accent-ink: #FF8A6F;
+  --on-accent: #171713;
+
+  --highlight: #CBC94F;
+
+  --success: #72C7A5;
+  --success-soft: #203C32;
+  --warning: #E0B15D;
+  --warning-soft: #43351D;
+  --danger: #F07B72;
+  --danger-soft: #472623;
+  --focus: #F2EFE6;
+
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    color-scheme: dark;
+
+    --canvas: #171713;
+    --surface: #211F1A;
+    --surface-subtle: #2C2923;
+    --surface-hover: #2C2923;
+
+    --text: #F2EFE6;
+    --text-muted: #AAA497;
+
+    --border: #403C34;
+    --border-strong: #6A6458;
+
+    --accent: #FF6A48;
+    --accent-hover: #FF8A6F;
+    --accent-soft: #4A2B23;
+    --accent-ink: #FF8A6F;
+    --on-accent: #171713;
+
+    --highlight: #CBC94F;
+
+    --success: #72C7A5;
+    --success-soft: #203C32;
+    --warning: #E0B15D;
+    --warning-soft: #43351D;
+    --danger: #F07B72;
+    --danger-soft: #472623;
+    --focus: #F2EFE6;
+
+    --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="light"],
+.light {
+  color-scheme: light;
+}
+
+/* Optional User-Selected Accent Palettes (Default 'sunset' preserves Vermilion) */
+:root[data-accent="ocean"] {
+  --accent: #145A88;
+  --accent-hover: #0E456B;
+  --accent-soft: #E0EEF8;
+  --accent-ink: #145A88;
+  --on-accent: #FFFDF7;
+}
+:root[data-theme="dark"][data-accent="ocean"],
+.dark[data-accent="ocean"] {
+  --accent: #7CC2F2;
+  --accent-hover: #A4D5F7;
+  --accent-soft: #1C3547;
+  --accent-ink: #7CC2F2;
+  --on-accent: #171713;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light)[data-accent="ocean"] {
+    --accent: #7CC2F2;
+    --accent-hover: #A4D5F7;
+    --accent-soft: #1C3547;
+    --accent-ink: #7CC2F2;
+    --on-accent: #171713;
+  }
+}
+
+:root[data-accent="forest"] {
+  --accent: #17694D;
+  --accent-hover: #104E39;
+  --accent-soft: #D9EBE3;
+  --accent-ink: #17694D;
+  --on-accent: #FFFDF7;
+}
+:root[data-theme="dark"][data-accent="forest"],
+.dark[data-accent="forest"] {
+  --accent: #72C7A5;
+  --accent-hover: #96D8BE;
+  --accent-soft: #203C32;
+  --accent-ink: #72C7A5;
+  --on-accent: #171713;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light)[data-accent="forest"] {
+    --accent: #72C7A5;
+    --accent-hover: #96D8BE;
+    --accent-soft: #203C32;
+    --accent-ink: #72C7A5;
+    --on-accent: #171713;
+  }
+}
+
+/* =========================================================================
+   GLOBAL BASE, TYPOGRAPHY & ACCESSIBILITY
+   ========================================================================= */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-title); }
+h2 { font-size: var(--text-heading); }
+h3 { font-size: var(--text-lead); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-highlight {
+  background: var(--highlight);
+  color: #171713;
+  padding: 0.08em 0.25em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+svg.lucide {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6;
+}
+
+/* Global Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Skip Links */
+.skip-links {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  pointer-events: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-menu);
+  pointer-events: auto;
+}
+
+.skip-link:focus {
+  position: static;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Touch & Keyboard Action Visibility */
+.row-actions {
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+
+.group:hover .row-actions,
+.group:focus-within .row-actions,
+.row-actions:focus-within {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .row-actions {
+    opacity: 1;
+  }
+}
+
+/* =========================================================================
+   TOP NAVIGATION BAR
+   ========================================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  width: 100%;
+  min-height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--canvas);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: var(--nav-h);
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  height: 100%;
+  padding: 0 12px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.nav-tab:hover {
+  color: var(--text);
+}
+.nav-tab.active {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* =========================================================================
+   PAGE SHELL & CONTAINER
+   ========================================================================= */
+.pg {
+  width: 100%;
+  padding: 24px 16px 64px;
+}
+
+@media (min-width: 768px) {
+  .pg {
+    padding: 32px 24px 80px;
+  }
+}
+
+.pg-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* =========================================================================
+   WORKSPACE LAYOUT (STUDY TRAIL + ANSWER + SOURCE EVIDENCE DRAWER)
+   ========================================================================= */
+.ws-desktop-lock {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+@media (max-width: 899px) {
+  .ws-desktop-lock {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+}
+
+.ws-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding-top: 12px;
+}
+
+.ws-shell.has-drawer {
+  grid-template-columns: 248px minmax(0, 1fr) minmax(360px, 420px);
+}
+
+.ws-sidebar {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ws-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ws-drawer {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ws-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.ws-messages > * {
+  max-width: 72ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 899px) {
+  .ws-shell,
+  .ws-shell.has-drawer {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100dvh - var(--nav-h) - 24px);
+    padding-top: 8px;
+  }
+
+  .ws-sidebar {
+    display: none;
+  }
+
+  .ws-sidebar.drawer-open {
+    display: flex;
+    position: fixed;
+    inset: var(--nav-h) 0 0 0;
+    z-index: 45;
+    border-radius: 0;
+    border: 0;
+    border-top: var(--border-width) solid var(--border);
+    box-shadow: var(--shadow-dialog);
+  }
+
+  .ws-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 12%;
+    z-index: 48;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: var(--shadow-dialog);
+  }
+}
+
+/* =========================================================================
+   ANSWER PROSE & 44PX INTERACTIVE CITATION TARGETS
+   ========================================================================= */
+.ai-answer,
+.ai-answer > div {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  line-height: 1.72;
+  color: var(--text);
+  max-width: 70ch;
+}
+
+.ai-answer p,
+.ai-answer li {
+  line-height: 1.72;
+}
+
+.cit-chip {
+  position: relative;
+  min-width: 24px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: var(--border-width) solid color-mix(in srgb, var(--accent) 32%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+  vertical-align: baseline;
+  margin: 0 2px;
+  text-decoration: none;
+}
+
+/* Expanded 44px touch/click target around compact visual citation chip */
+.cit-chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.cit-chip:hover,
+.cit-chip.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.cit-group {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: var(--border-width) solid color-mix(in srgb, var(--accent) 32%, transparent);
+  overflow: visible;
+  vertical-align: baseline;
+  white-space: nowrap;
+  margin: 0 2px;
+}
+
+.cit-group .cit-chip {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  background: transparent;
+  color: inherit;
+}
+
+.cit-group .cit-chip::after {
+  width: auto;
+  left: -2px;
+  right: -2px;
+  height: 44px;
+}
+
+.cit-group .cit-chip + .cit-chip {
+  border-left: var(--border-width) solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.cit-group .cit-chip:hover,
+.cit-group .cit-chip.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Excerpt highlight pulse in PDF viewer */
+@keyframes twoPulse {
+  0% { background-color: rgba(242, 239, 113, 0); }
+  25% { background-color: rgba(242, 239, 113, 0.75); }
+  50% { background-color: rgba(242, 239, 113, 0.35); }
+  75% { background-color: rgba(242, 239, 113, 0.75); }
+  100% { background-color: rgba(242, 239, 113, 0.5); }
+}
+.excerpt-two-pulse {
+  animation: twoPulse 1.4s var(--ease-standard) forwards;
+}
+
+/* =========================================================================
+   NOTEBOOK PROSE COMPACT SPACING
+   ========================================================================= */
+.nb-note-body .safe-md {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.nb-note-body .safe-md > * + * {
+  margin-top: 0.45rem;
+}
+.nb-note-body .safe-md h2,
+.nb-note-body .safe-md h3,
+.nb-note-body .safe-md h4,
+.nb-note-body .safe-md h5 {
+  font-size: 0.95rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.1rem;
+}
+
+/* =========================================================================
+   SWITCH CONTROL
+   ========================================================================= */
+.tg2 {
+  width: 48px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  border: 0;
+  padding: 2px;
+  transition: background var(--motion-fast) var(--ease-standard);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.tg2.on {
+  background: var(--accent);
+}
+.tg2-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--surface);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+.tg2.on .tg2-knob {
+  transform: translateX(20px);
+}
+
+/* =========================================================================
+   REDUCED MOTION
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root.reduce-motion {
+  scroll-behavior: auto !important;
+}
+:root.reduce-motion *,
+:root.reduce-motion *::before,
+:root.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
